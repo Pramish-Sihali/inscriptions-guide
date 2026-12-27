@@ -1,4 +1,4 @@
-# Nepal Stories Guide
+# Inscriptions Guide
 
 Ask about places and legends in Nepal, and get an answer drawn only from a small set of researched stories. Each answer names the story it came from and keeps what is told apart from what is recorded.
 
@@ -21,6 +21,13 @@ Live at https://inscriptions-guide.vercel.app
 
 With six stories, plain word matching is enough, so there is no database and no vector search. Each story keeps `legend` and `facts` in separate fields, so the AI does not have to guess which is which.
 
+## The pages
+
+- The front page shows the six stories as pictures, four films from the channel, and the small changes that mattered most while building it.
+- Each story has its own page at `/stories/<id>`, with what is told beside what is recorded, the sources, and the film if one is public.
+- The pictures are frames of the Inscriptions films, listed in `lib/art.ts`.
+- Films play in YouTube's own player and never start by themselves. YouTube [does not count autoplayed embeds as views](https://support.google.com/youtube/answer/171780).
+
 ## Run it
 
 ```bash
@@ -29,7 +36,7 @@ cp .env.example .env.local   # optional: add a TensorPass site key
 npm run build && npm start
 ```
 
-`npm test` runs the tests of the search and of the MCP route. `npm run typecheck` checks the types.
+`npm test` runs the tests of the search, the pictures and the MCP route. `npm run typecheck` checks the types.
 
 ## What was tested
 

@@ -25,8 +25,8 @@ export function StoryChat() {
         mcp="/api/mcp"
         system={chatPolicy.instructions}
         guards={chatPolicy}
-        title="Nepal stories guide"
-        launcherLabel="Ask the guide"
+        title="Inscriptions Guide"
+        launcherLabel="Ask"
         suggestions={chatPolicy.sampleQuestions}
         toolLabels={{
           search_stories: 'Searching the stories',

@@ -25,129 +25,549 @@ html[data-aic-theme='light'] {
   color-scheme: light;
 }
 
-.ridge {
-  height: clamp(110px, 17vw, 250px);
-  background: url('/ridge.webp') center / cover no-repeat;
-  mask-image: linear-gradient(#000 70%, transparent);
+* {
+  box-sizing: border-box;
 }
 
-.lockup {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  color: var(--aic-ink);
-  text-decoration: none;
-}
-
-.lockup > span {
-  display: grid;
-  justify-items: start;
-}
-
-.wordmark {
-  font: 700 clamp(20px, 5vw, 26px) / 1.2 var(--font-title), serif;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.tagline {
-  padding: 1px 16px 2px 6px;
-  margin-left: -6px;
-  border-radius: 48% 52% 45% 55% / 60% 48% 52% 40%;
+::selection {
   background: var(--wash);
-  color: #3f465a;
-  font: 600 21px / 1.25 var(--font-hand), cursive;
+  color: var(--aic-ink);
+}
+
+html {
+  scrollbar-color: #a89c86 var(--aic-ground);
 }
 
 body {
   margin: 0;
   background: var(--aic-ground);
   color: var(--aic-ink);
-  font-family: system-ui, sans-serif;
-  font-size: 17px;
+  font-family: var(--font-text), Georgia, serif;
+  font-size: 19px;
   line-height: 1.55;
-}
-
-main {
-  display: grid;
-  gap: 40px;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 8px 20px 80px;
-}
-
-header {
-  display: grid;
-  gap: 16px;
-  justify-items: start;
 }
 
 h1,
 h2,
 h3,
-p {
+p,
+dl,
+dd {
   margin: 0;
-  overflow-wrap: anywhere;
-}
-
-h1 {
-  font-size: clamp(30px, 6vw, 42px);
-  line-height: 1.15;
-  margin-top: 20px;
+  overflow-wrap: break-word;
 }
 
 h1,
 h2,
-h3 {
+h3,
+dt {
   font-family: var(--font-title), serif;
   font-weight: 700;
+  text-wrap: balance;
 }
 
 h2 {
-  font-size: 24px;
-  line-height: 1.25;
+  font-size: clamp(26px, 3.4vw, 38px);
+  line-height: 1.2;
 }
 
-h3 {
-  font-size: 19px;
-  line-height: 1.3;
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
-main a {
+a {
   color: var(--aic-focus);
-  text-underline-offset: 3px;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
 }
 
-main a:focus-visible {
-  outline: 2px solid var(--aic-focus);
-  outline-offset: 3px;
+:is(a, button, .frames):focus-visible {
+  outline: 3px solid var(--aic-focus);
+  outline-offset: 4px;
 }
 
-.stories {
+main {
   display: grid;
-  margin: 8px 0 0;
+  gap: clamp(72px, 10vw, 128px);
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 88px) 24px clamp(80px, 10vw, 128px);
+}
+
+main > section {
+  display: grid;
+  gap: 32px;
+}
+
+/* The mountain */
+
+.hero {
+  position: relative;
+  height: min(56.25vw, 88svh);
+  min-height: 560px;
+  overflow: hidden;
+  background: #4f73a0;
+}
+
+.hero video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 70%;
+}
+
+/* Darkens the sky behind the words only. */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(90% 85% at 0 0, rgba(24, 34, 66, 0.72), transparent 72%);
+}
+
+.hero-words {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 64px) 24px;
+  color: #fff6e4;
+}
+
+.hero h1 {
+  max-width: 9em;
+  font-size: clamp(42px, 6vw, 80px);
+  line-height: 1.05;
+}
+
+.tagline {
+  font: 600 clamp(25px, 2.6vw, 34px) / 1.25 var(--font-hand), cursive;
+}
+
+/* The stories */
+
+.posters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px 28px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.stories li {
+.posters a {
   display: grid;
   gap: 6px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--aic-border);
+  color: inherit;
+  text-decoration: none;
 }
 
-.place,
-footer {
-  color: var(--aic-muted);
-  font-size: 15px;
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
+.poster {
+  display: block;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 10px;
   overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  border-radius: 6px;
+}
+
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+  transition: scale 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.posters a:hover img {
+  scale: 1.045;
+}
+
+.posters h3 {
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.posters a:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.hook {
+  color: var(--aic-muted);
+  text-wrap: pretty;
+}
+
+/* The films */
+
+.film {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 6px;
+  background: #1e2232;
+}
+
+.film-tall {
+  width: min(100%, 330px);
+  aspect-ratio: 9 / 16;
+}
+
+.tall-films {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.shelf {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.shelf ul {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shelf button {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.3;
+  text-align: start;
+  cursor: pointer;
+}
+
+.shelf button:hover {
+  background: var(--aic-halo);
+}
+
+.shelf button[aria-pressed='true'] {
+  background: var(--wash);
+}
+
+.shelf img {
+  border-radius: 4px;
+}
+
+/* What building it taught us */
+
+main > .lessons {
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: end;
+}
+
+.lessons > img {
+  width: 100%;
+  max-width: 380px;
+  align-self: center;
+}
+
+.lessons > div {
+  display: grid;
+  gap: 14px;
+}
+
+.lessons dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 40px;
+  margin-top: 14px;
+}
+
+.lessons dt {
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.lessons dd {
+  margin-top: 4px;
+}
+
+/* The end of the page, under the moon */
+
+.night {
+  display: flex;
+  align-items: flex-start;
+  min-height: min(56.25vw, 80svh);
+  background: #18204a url('/night.webp') 70% 100% / cover no-repeat;
+  color: #fff6e4;
+}
+
+.night > div {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(40px, 7vw, 96px) 24px;
+}
+
+.night p {
+  max-width: 21em;
+  font-size: clamp(20px, 2vw, 25px);
+  line-height: 1.5;
+}
+
+.night a {
+  color: inherit;
+}
+
+.night a:focus-visible {
+  outline-color: currentColor;
+}
+
+/* One story */
+
+.story {
+  gap: clamp(44px, 6vw, 72px);
+  padding-top: 24px;
+}
+
+.home {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  justify-self: start;
+  color: inherit;
+  font: 700 18px / 1.2 var(--font-title), serif;
+  text-decoration: none;
+}
+
+.story header {
+  display: grid;
+  gap: 12px;
+}
+
+.story h1 {
+  max-width: 17em;
+  font-size: clamp(32px, 5vw, 60px);
+  line-height: 1.1;
+}
+
+.story h2 {
+  font-size: clamp(23px, 2.6vw, 30px);
+}
+
+.place {
+  color: var(--aic-muted);
+}
+
+.summary {
+  max-width: 34em;
+  font-size: clamp(20px, 2vw, 23px);
+}
+
+.frames {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.frames img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.told-recorded {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px clamp(32px, 6vw, 80px);
+}
+
+.told-recorded section {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+@media (min-width: 821px) {
+  .told-recorded section:first-child {
+    position: sticky;
+    top: 32px;
+    align-self: start;
+  }
+}
+
+.told-recorded section > ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-inline-start: 1.1em;
+}
+
+.told-recorded li::marker {
+  color: var(--aic-muted);
+}
+
+.story > section {
+  gap: 20px;
+}
+
+.sources ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-inline-start: 1.1em;
+}
+
+.next {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 24px;
+  align-items: center;
+  justify-self: start;
+  color: inherit;
+  text-decoration: none;
+}
+
+.next img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 62%;
+  border-radius: 6px;
+}
+
+.next strong {
+  display: block;
+  font: 700 22px / 1.3 var(--font-title), serif;
+}
+
+.next:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+/* The chat's own button, moved to the side with Jace on it. It steps away while the chat is open; the chat's own code
+   gives it the focus back on closing. */
+
+body > .aic-launcher {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 5;
+  height: 52px;
+  padding-inline: 6px 20px;
+  border-radius: 26px;
+  font-family: var(--font-text), Georgia, serif;
+  font-size: 17px;
+  box-shadow: 0 0 0 1px var(--aic-border), 0 6px 20px rgba(43, 37, 32, 0.22);
+}
+
+body > .aic-launcher::before {
+  content: '';
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: url('/jace-face.webp') center / cover;
+}
+
+.aic-launcher-mark {
+  display: none;
+}
+
+body > .aic-launcher[aria-expanded='true'] {
+  visibility: hidden;
+}
+
+@media (max-width: 820px) {
+  .hero {
+    height: 78svh;
+  }
+
+  /* The scene sits lower and its sky runs on upwards, so the words stay clear of the peak. */
+  .hero {
+    background: linear-gradient(#33558c, #46699b 40%);
+  }
+
+  .hero video {
+    inset: auto 0 0;
+    height: 74%;
+    object-position: 60% 100%;
+    mask-image: linear-gradient(transparent, #000 14%);
+  }
+
+  .hero::after {
+    content: none;
+  }
+
+  .posters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 16px;
+  }
+
+  .posters h3 {
+    font-size: 17px;
+  }
+
+  .hook {
+    font-size: 17px;
+    line-height: 1.4;
+  }
+
+  .shelf,
+  .told-recorded,
+  main > .lessons {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lessons > img {
+    max-width: 260px;
+    justify-self: end;
+  }
+
+  .lessons dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .night {
+    min-height: 86svh;
+    background-color: #131a42;
+    background-image: linear-gradient(#131a42 34%, transparent 46%), url('/night.webp');
+    background-position: 0 0, 80% 100%;
+    background-size: 100% 100%, auto 66%;
+  }
+
+  .frames {
+    grid-template-columns: repeat(4, 62vw);
+    margin-inline: -24px;
+    padding-inline: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 24px;
+  }
+
+  .frames li {
+    scroll-snap-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster img {
+    transition: none;
+  }
 }

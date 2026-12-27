@@ -1,4 +1,4 @@
-# Nepal Stories Guide
+# Inscriptions Guide
 
 Read `INSTRUCTIONS.md` first; it holds the scope, the tool specification and the order of work.
 
