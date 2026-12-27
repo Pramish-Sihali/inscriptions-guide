@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.env*
+CLAUDE.local.md
+*.local.md
+!.env.example
+next-env.d.ts
+*.tsbuildinfo
+.vercel

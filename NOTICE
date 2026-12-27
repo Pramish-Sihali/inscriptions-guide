@@ -1,0 +1,22 @@
+Nepal Stories Guide
+
+This project includes code from AI Connect (https://github.com/tensorpass/aiconnect), examples/nextjs:
+
+  AI Connect
+  Copyright 2026 TensorPass
+  This product includes software developed by TensorPass (https://tensorpass.app).
+
+That code is licensed under the Apache License, Version 2.0. The full text is in licenses/aiconnect-LICENSE.txt.
+
+Copied, with only a source comment added:
+  lib/rateLimit.mjs
+
+Copied unchanged:
+  tsconfig.json
+
+Adapted, with changes for this project:
+  package.json, next.config.ts, app/layout.tsx, app/page.tsx, app/globals.css, app/StoryChat.tsx,
+  app/api/mcp/route.ts, lib/chatPolicy.ts
+
+The mark, the ridge image and the name Inscriptions belong to the Inscriptions channel and are not covered by the
+Apache-2.0 licence above.

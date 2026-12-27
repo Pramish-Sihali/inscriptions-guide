@@ -1,0 +1,153 @@
+/* The Inscriptions brand: ink #2b2520, slate #4b5368 and paper #f5eede, with Cinzel for titles and Caveat for the
+   handwritten lines. The --aic-* tokens belong to AI Connect; setting them here gives the chat panel the same look.
+   Adapted from the Next.js example of AI Connect (Apache-2.0, see NOTICE). */
+
+html[data-aic-theme='light'] {
+  --wash: #e6c88f;
+  --aic-ink: #2b2520;
+  --aic-muted: #655c50;
+  --aic-ground: #f5eede;
+  --aic-surface: #fdf9ef;
+  --aic-border: #ddd1b8;
+  --aic-field-edge: #857a69;
+  --aic-accent: #4b5368;
+  --aic-accent-ink: #f5eede;
+  --aic-focus: #3f4a6b;
+  --aic-cyan: #4b5368;
+  --aic-cyan-soft: #a9afc0;
+  --aic-cyan-faint: #e4e2dc;
+  --aic-halo: #efe3c8;
+  --aic-chip: #fdf9ef;
+  --aic-chip-ink: #2b2520;
+  --aic-stripe: #2b2520;
+  --aic-backdrop: rgba(43, 37, 32, 0.42);
+  --aic-shadow: 0 24px 64px rgba(43, 37, 32, 0.2);
+  color-scheme: light;
+}
+
+.ridge {
+  height: clamp(110px, 17vw, 250px);
+  background: url('/ridge.webp') center / cover no-repeat;
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+
+.lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--aic-ink);
+  text-decoration: none;
+}
+
+.lockup > span {
+  display: grid;
+  justify-items: start;
+}
+
+.wordmark {
+  font: 700 clamp(20px, 5vw, 26px) / 1.2 var(--font-title), serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tagline {
+  padding: 1px 16px 2px 6px;
+  margin-left: -6px;
+  border-radius: 48% 52% 45% 55% / 60% 48% 52% 40%;
+  background: var(--wash);
+  color: #3f465a;
+  font: 600 21px / 1.25 var(--font-hand), cursive;
+}
+
+body {
+  margin: 0;
+  background: var(--aic-ground);
+  color: var(--aic-ink);
+  font-family: system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+main {
+  display: grid;
+  gap: 40px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 8px 20px 80px;
+}
+
+header {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: clamp(30px, 6vw, 42px);
+  line-height: 1.15;
+  margin-top: 20px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-title), serif;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+main a {
+  color: var(--aic-focus);
+  text-underline-offset: 3px;
+}
+
+main a:focus-visible {
+  outline: 2px solid var(--aic-focus);
+  outline-offset: 3px;
+}
+
+.stories {
+  display: grid;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stories li {
+  display: grid;
+  gap: 6px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--aic-border);
+}
+
+.place,
+footer {
+  color: var(--aic-muted);
+  font-size: 15px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

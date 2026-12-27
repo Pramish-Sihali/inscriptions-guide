@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<title>Inscriptions small-size mark (C1 simplified), two cuts (32-48 px)</title>
+<desc>Hand-authored SVG (2026-11-10). The C1 mark redrawn for 16-48 px (favicons, tiny patches): bolder lid and ring, one summit with a shoulder. Ink #2b2520, slate #4b5368, paper #f5eede. Transparent; the cuts are holes.</desc>
+<defs><clipPath id="iris"><circle cx="512" cy="512" r="236"/></clipPath><mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="#fff"/><line x1="462" y1="520" x2="590" y2="520" stroke="#000" stroke-width="62" stroke-linecap="round"/><line x1="410" y1="640" x2="640" y2="640" stroke="#000" stroke-width="62" stroke-linecap="round"/></mask></defs>
+<g mask="url(#cut)"><polygon points="150,860 430,500 520,330 640,520 874,860" fill="#4b5368" clip-path="url(#iris)"/></g>
+<circle cx="512" cy="512" r="236" fill="none" stroke="#2b2520" stroke-width="84"/>
+<path d="M58,512 Q512,-228 966,512 Q512,1252 58,512 Z" fill="none" stroke="#2b2520" stroke-width="92" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
