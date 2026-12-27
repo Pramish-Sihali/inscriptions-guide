@@ -4,6 +4,8 @@ Ask about places and legends in Nepal, and get an answer drawn only from a small
 
 The stories come from [Inscriptions](https://www.youtube.com/@Inscriptions-stories), our YouTube channel of Himalayan folklore drawn in code, started to build a community around these stories.
 
+Live at https://inscriptions-guide.vercel.app
+
 ## How it works
 
 1. The visitor asks a question in the chat, which is built with [AI Connect](https://github.com/tensorpass/aiconnect). The answer runs on the visitor's own AI account, or on TensorPass's free answers.
